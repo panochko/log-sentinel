@@ -1,0 +1,8 @@
+rules:
+  - {id: ssh-bruteforce, title: Подбор пароля SSH, source: ssh, action: login_failed, threshold: 5, window: 60, severity: high, mitre: T1110}
+  - {id: ssh-compromise, title: Успешный вход после серии неудач, type: success_after_failures, source: ssh, threshold: 5, window: 600, severity: critical, mitre: T1078}
+  - {id: web-sqli, title: Попытка SQL-инъекции, source: nginx, path_regex: "(?:union\\s+(?:all\\s+)?select|'\\s*or\\s+'?\\d|sleep\\(\\d|information_schema)", severity: high, mitre: T1190}
+  - {id: web-traversal, title: Обход каталогов, source: nginx, path_regex: "(?:\\.\\./|/etc/passwd)", severity: high, mitre: T1190}
+  - {id: web-probe, title: Поиск служебных файлов, source: nginx, path_regex: "(?:/\\.env|/\\.git/|wp-login\\.php|phpmyadmin)", severity: medium, mitre: T1595}
+  - {id: web-scanner, title: Известный сканер, source: nginx, agent_regex: "(?:sqlmap|nikto|nmap|masscan|zgrab)", severity: medium, mitre: T1595}
+  - {id: web-4xx-burst, title: Всплеск ошибок 4xx, source: nginx, status: [400, 401, 403, 404], threshold: 30, window: 60, severity: low, mitre: T1595}
