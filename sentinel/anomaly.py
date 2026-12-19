@@ -1,4 +1,4 @@
-"""Поиск необычных IP (Isolation Forest): то, что не описано правилами."""
+"""Unusual IP detection (Isolation Forest): what the rules do not cover."""
 import pandas as pd
 from sklearn.ensemble import IsolationForest
 
@@ -17,7 +17,7 @@ def features(events):
 
 
 def anomalies(events, top=5, seed=42):
-    """IP с наибольшей аномальностью. Это подсказка аналитику, а не вердикт."""
+    """The most anomalous IPs. A hint for the analyst, not a verdict."""
     table = features(events) if not events.empty else pd.DataFrame()
     if len(table) < MIN_IPS:
         return []

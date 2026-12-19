@@ -10,11 +10,11 @@ from .report import markdown
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="sentinel", description="Поиск атак в логах")
+    p = argparse.ArgumentParser(prog="sentinel", description="Find attacks in logs")
     p.add_argument("logfile")
     p.add_argument("--type", choices=["ssh", "nginx"], required=True)
     p.add_argument("--rules", default="rules/default.yml")
-    p.add_argument("--year", type=int, default=date.today().year, help="год для syslog")
+    p.add_argument("--year", type=int, default=date.today().year, help="year for syslog timestamps")
     p.add_argument("--json", action="store_true")
     p.add_argument("-o", "--output")
     args = p.parse_args(argv)

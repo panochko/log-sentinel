@@ -1,10 +1,10 @@
-"""Отчёт об инцидентах в Markdown. Значения из логов экранируются: это данные атакующего."""
+"""Markdown incident report. Values from logs are escaped: they are attacker-controlled data."""
 
 ADVICE = {
-    "T1110": "Ограничить число попыток (fail2ban), отключить вход по паролю.",
-    "T1078": "Считать учётную запись скомпрометированной: сменить пароль, проверить сессии.",
-    "T1190": "Проверить обработку параметров на этом пути и ответы сервера.",
-    "T1595": "Заблокировать источник, проверить, что служебные пути закрыты.",
+    "T1110": "Limit login attempts (fail2ban), disable password authentication.",
+    "T1078": "Treat the account as compromised: change the password, review sessions.",
+    "T1190": "Check parameter handling on this path and the server's responses.",
+    "T1595": "Block the source, make sure sensitive paths are not exposed.",
 }
 
 
@@ -13,15 +13,15 @@ def _cell(value):
 
 
 def markdown(events, alerts, unusual):
-    lines = ["# Отчёт Log Sentinel", "",
-             f"Событий: {len(events)}. Уникальных IP: {events['ip'].nunique()}. Алертов: {len(alerts)}.", ""]
+    lines = ["# Log Sentinel Report", "",
+             f"Events: {len(events)}. Unique IPs: {events['ip'].nunique()}. Alerts: {len(alerts)}.", ""]
     if alerts:
-        lines += ["## Алерты", "", "| Важность | Правило | IP | Событий | Начало | ATT&CK |", "|---|---|---|---|---|---|"]
+        lines += ["## Alerts", "", "| Severity | Rule | IP | Events | First seen | ATT&CK |", "|---|---|---|---|---|---|"]
         lines += [f"| {a.severity} | {_cell(a.title)} | {_cell(a.ip)} | {a.count} | {a.first_seen} | {a.mitre} |"
                   for a in alerts]
-        lines += ["", "## Что делать", ""]
+        lines += ["", "## What to do", ""]
         lines += [f"- {t}: {ADVICE[t]}" for t in sorted({a.mitre for a in alerts}) if t in ADVICE]
     if unusual:
-        lines += ["", "## Необычная активность (Isolation Forest)", "", "| IP | Событий | Оценка |", "|---|---|---|"]
+        lines += ["", "## Unusual activity (Isolation Forest)", "", "| IP | Events | Score |", "|---|---|---|"]
         lines += [f"| {_cell(u['ip'])} | {u['events']} | {u['score']} |" for u in unusual]
     return "\n".join(lines) + "\n"

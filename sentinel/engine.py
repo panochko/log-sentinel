@@ -1,4 +1,4 @@
-"""Движок правил: сопоставление, пороги в скользящем окне и корреляция."""
+"""Rule engine: matching, sliding-window thresholds and correlation."""
 from dataclasses import asdict, dataclass
 from urllib.parse import unquote_plus
 
@@ -46,7 +46,7 @@ def _alert(rule, ip, times):
 
 
 def _threshold(group, rule):
-    """Максимум событий в окне не меньше порога."""
+    """The peak number of events in a window reaches the threshold."""
     ordered = group.sort_values("ts")
     weights = pd.Series(1, index=pd.DatetimeIndex(ordered["ts"]))
     return weights.rolling(f"{rule.get('window', 60)}s").sum().max() >= rule.get("threshold", 1)

@@ -1,23 +1,23 @@
 # Log Sentinel
 
-Поиск атак в логах SSH (`auth.log`) и nginx (`access.log`): правила в YAML с привязкой к MITRE ATT&CK,
-пороги в скользящем окне, корреляция «неудачи → успешный вход», Isolation Forest и отчёт в Markdown.
+Attack detection in SSH (`auth.log`) and nginx (`access.log`) logs: YAML rules mapped to MITRE ATT&CK,
+sliding-window thresholds, "failures → successful login" correlation, Isolation Forest and a Markdown report.
 
-## Запуск
+## Usage
     pip install -r requirements.txt
     python -m sentinel --type ssh /var/log/auth.log --year 2026 -o report.md
     python -m sentinel --type nginx access.log --json
 
-Тесты: `pip install -r requirements-dev.txt && pytest`
+Tests: `pip install -r requirements-dev.txt && pytest`
 
-## Проверка на публичных логах
-| Набор | Событий | Уникальных IP | Алертов |
+## Check on public logs
+| Dataset | Events | Unique IPs | Alerts |
 |---|---|---|---|
-| [loghub OpenSSH_2k](https://github.com/logpai/loghub/tree/master/OpenSSH) | 528 | 24 | 11 (подбор пароля) |
-| [elastic/examples nginx_logs](https://github.com/elastic/examples/tree/master/Common%20Data%20Formats/nginx_logs) | 51 462 | 2660 | 27 |
+| [loghub OpenSSH_2k](https://github.com/logpai/loghub/tree/master/OpenSSH) | 528 | 24 | 11 (password brute force) |
+| [elastic/examples nginx_logs](https://github.com/elastic/examples/tree/master/Common%20Data%20Formats/nginx_logs) | 51,462 | 2660 | 27 |
 
-Эти наборы не размечены, поэтому точность и полнота на них не измеряются. Сами логи в репозиторий не входят.
+These datasets are not labeled, so precision and recall are not measured on them. The logs themselves are not included in the repository.
 
-## Ограничения
-Пакетная обработка файла (не поток), всё в памяти. Пороги подобраны вручную и требуют настройки под систему.
-Isolation Forest всегда выдаёт «самые необычные» IP, это не доказательство атаки.
+## Limitations
+Batch processing of a file (not a stream), everything in memory. Thresholds were picked by hand and need tuning for your system.
+Isolation Forest always returns the "most unusual" IPs; that is not proof of an attack.

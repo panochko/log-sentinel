@@ -1,4 +1,4 @@
-"""Разбор auth.log (sshd) и access.log (nginx combined) в единую таблицу событий."""
+"""Parse auth.log (sshd) and access.log (nginx combined) into a single event table."""
 import re
 from datetime import datetime, timezone
 
@@ -17,7 +17,7 @@ NGINX = re.compile(
 
 
 def parse_ssh(lines, year):
-    """В syslog нет года, поэтому он передаётся явно."""
+    """Syslog has no year, so it is passed explicitly."""
     for line in lines:
         head = SSH_HEAD.match(line.rstrip())
         if not head:

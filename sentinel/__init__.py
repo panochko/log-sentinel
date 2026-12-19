@@ -1,1 +1,1 @@
-"""Log Sentinel: поиск атак в логах SSH и nginx."""
+"""Log Sentinel: attack detection in SSH and nginx logs."""
